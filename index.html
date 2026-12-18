@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة مواد البناء والصباغ | م. باقر جميل</title>
+  <style>
+    body { font-family: Tahoma, Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 16px; }
+    .card { max-width: 440px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 14px; }
+    h2 { margin: 0 0 12px; color: #1d4ed8; font-size: 20px; text-align: center; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; }
+    button { background: #1d4ed8; color: #fff; border: none; font-weight: bold; margin-top: 16px; cursor: pointer; }
+    .res { margin-top: 14px; background: #eff6ff; padding: 12px; border-radius: 10px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>حاسبة الصباغ - م. باقر جميل</h2>
+    <label>المساحة (م²)</label>
+    <input id="area" type="number" value="100">
+    <label>عدد الأوجه</label>
+    <input id="coats" type="number" value="2">
+    <label>التغطية (م²/لتر)</label>
+    <input id="cov" type="number" value="10">
+    <label>نسبة الهدر (%)</label>
+    <input id="waste" type="number" value="10">
+    <label>سعة السطل (لتر)</label>
+    <input id="pack" type="number" value="18">
+    <label>سعر السطل (دينار)</label>
+    <input id="price" type="number" value="45000">
+    <button onclick="calc()">احسب</button>
+    <div id="out" class="res"></div>
+  </div>
+  <script>
+    function calc() {
+      const area = +document.getElementById('area').value || 0;
+      const coats = +document.getElementById('coats').value || 1;
+      const cov = +document.getElementById('cov').value || 1;
+      const waste = (+document.getElementById('waste').value || 0) / 100;
+      const pack = +document.getElementById('pack').value || 1;
+      const price = +document.getElementById('price').value || 0;
+      const liters = ((area * coats) / cov) * (1 + waste);
+      const packs = Math.ceil(liters / pack);
+      const total = packs * price;
+      document.getElementById('out').innerHTML =
+        'الكمية: ' + liters.toFixed(1) + ' لتر<br>' +
+        'عدد السطول: ' + packs + '<br>' +
+        'التكلفة: ' + total.toLocaleString('en-US') + ' دينار';
+    }
+  </script>
+</body>
+</html>
